@@ -51,6 +51,19 @@ export const SPENDL_PAYMENTS_ENABLED = process.env.SPENDL_PAYMENTS_ENABLED === '
 /** Appleseed wallet used for every Sp3ndl request until per-customer accounts are available (UAT only). */
 export const SPENDL_TEST_APPLESEED_ACCOUNT_ID = process.env.SPENDL_TEST_APPLESEED_ACCOUNT_ID || '';
 
+/**
+ * ZIPIT payouts (Spendl → VAS BFF → Zimswitch ZIPIT HTTP API on the bank network).
+ * Default assumes ZIPIT runs on the same host as this BFF.
+ */
+export const ZIPIT_API_BASE_URL =
+  process.env.ZIPIT_API_BASE_URL || 'http://127.0.0.1:44090';
+
+/** Upstream ZIPIT API key (forwarded as X-Api-Key on POSTs when set). */
+export const ZIPIT_API_KEY = process.env.ZIPIT_API_KEY || '';
+
+/** Spendl → BFF API key required on POST /api/zipit/* when set. */
+export const SPENDL_ZIPIT_API_KEY = process.env.SPENDL_ZIPIT_API_KEY || '';
+
 /** POS defaults for upstream PostPayment (matches live Postman / till configuration). */
 export const getVasPosDefaults = () => ({
   paymentChannel: process.env.VAS_PAYMENT_CHANNEL || 'CASH',

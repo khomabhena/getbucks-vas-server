@@ -42,6 +42,13 @@
  * BankWare
  *   POST /api/getbucks/token
  *   ALL  /api/getbucks/*
+ *
+ * ZIPIT payouts (Spendl → BFF → Zimswitch ZIPIT)
+ *   GET  /api/zipit/health
+ *   GET  /api/zipit/endpoint
+ *   POST /api/zipit/lookup
+ *   POST /api/zipit/transaction
+ *   POST /api/zipit/credit (alias)
  */
 
 import { sendError } from '../utils/http.js';
@@ -54,6 +61,7 @@ import routerVasLegacy from './vas.legacy.route.js';
 import routerAccount from './account.route.js';
 import routerPaymentConfig from './payment.config.route.js';
 import routerBankware from './bankware.route.js';
+import routerZipit from './zipit.route.js';
 
 export function registerRoutes(app) {
   app.use('/', routerStatus);
@@ -65,5 +73,6 @@ export function registerRoutes(app) {
   app.use('/api/accounts', routerAccount);
   app.use('/api/payment-config', routerPaymentConfig);
   app.use('/api/getbucks', routerBankware);
+  app.use('/api/zipit', routerZipit);
   app.use('/api', (req, res) => sendError(res, 404, 'Not found', 'NOT_FOUND'));
 }
