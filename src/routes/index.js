@@ -5,10 +5,10 @@
  *   GET  /  /health  /tester  /iframe-tester  /debug → redirects to H5 app /debug
  *
  * H5 / iBank / MB (unchanged paths)
- *   POST /api/token/request
+ *   POST /api/token/request   app: airtime | bill-payments | zipit
  *   GET  /api/validate-token
  *   GET  /api/tester-config
- *   GET  /api/iframe-config
+ *   GET  /api/iframe-config   → airtimeUrl, billPaymentsUrl, zipitUrl
  *   GET  /api/sample-iframe-data
  *
  * VAS catalog → VAS /V2/*

@@ -22,7 +22,8 @@ export const iframeTesterPage = async (req, res) => {
 
 /** Redirect mistaken /vas/debug hits to the H5 app debug screen (not an API route). */
 export const debugRedirect = async (req, res) => {
-  const appKey = req.query.app === 'bill-payments' ? 'bill-payments' : 'airtime';
-  const baseUrl = (VALID_APPS[appKey] || VALID_APPS.airtime).replace(/\/$/, '');
+  const requested = String(req.query.app || '').trim().toLowerCase();
+  const appKey = VALID_APPS[requested] ? requested : 'airtime';
+  const baseUrl = VALID_APPS[appKey].replace(/\/$/, '');
   res.redirect(302, `${baseUrl}/debug`);
 };

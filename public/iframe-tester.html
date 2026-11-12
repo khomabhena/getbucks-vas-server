@@ -88,7 +88,7 @@
   <body>
     <h1>GetBucks H5 Iframe Tester</h1>
     <div class="hint">
-      Use this page to build an iframe URL for Airtime or Bill Payments and preview it inline.
+      Use this page to build an iframe URL for Airtime, Bill Payments, or ZIPIT and preview it inline.
     </div>
 
     <div class="grid">
@@ -97,13 +97,14 @@
         <select id="app">
           <option value="bill-payments">bill-payments</option>
           <option value="airtime">airtime</option>
+          <option value="zipit">zipit</option>
         </select>
 
         <div class="row" style="margin-top: 12px">
           <div>
             <label for="appBaseUrl">App Base URL</label>
             <input id="appBaseUrl" type="text" />
-            <div class="hint">Example: https://h5-getbucks-bill-payments.vercel.app</div>
+            <div class="hint">Example: https://h5-zimswitch.vercel.app</div>
           </div>
           <div>
             <label for="token">Token</label>
@@ -190,6 +191,8 @@
       const setAppUrlFromConfig = (config) => {
         if (appSelect.value === 'airtime') {
           appBaseUrlInput.value = config.airtimeUrl || '';
+        } else if (appSelect.value === 'zipit') {
+          appBaseUrlInput.value = config.zipitUrl || '';
         } else {
           appBaseUrlInput.value = config.billPaymentsUrl || '';
         }

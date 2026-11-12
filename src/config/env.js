@@ -8,6 +8,7 @@ export const VALID_APPS = {
   airtime: process.env.AIRTIME_APP_URL || 'https://h5-getbucks-airtime.vercel.app',
   'bill-payments':
     process.env.BILL_PAYMENTS_APP_URL || 'https://h5-getbucks-bill-payments.vercel.app',
+  zipit: process.env.ZIPIT_APP_URL || 'https://h5-zimswitch.vercel.app',
 };
 
 export const BANKWARE_API_BASE_URL =

@@ -65,9 +65,9 @@ export const getTokenConfig = async (req, res) => {
 export const getIframeConfig = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   return res.status(200).json({
-    airtimeUrl: process.env.AIRTIME_APP_URL || 'https://h5-getbucks-airtime.vercel.app',
-    billPaymentsUrl:
-      process.env.BILL_PAYMENTS_APP_URL || 'https://h5-getbucks-bill-payments.vercel.app',
+    airtimeUrl: VALID_APPS.airtime,
+    billPaymentsUrl: VALID_APPS['bill-payments'],
+    zipitUrl: VALID_APPS.zipit,
   });
 };
 

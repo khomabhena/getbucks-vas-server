@@ -3,6 +3,7 @@ import { VALID_APPS } from '../config/env.js';
 const APP_ENV_KEYS = {
   airtime: 'BANKWARE_MERCHANT_ACCOUNT_AIRTIME',
   'bill-payments': 'BANKWARE_MERCHANT_ACCOUNT_BILL_PAYMENTS',
+  zipit: 'BANKWARE_MERCHANT_ACCOUNT_ZIPIT',
 };
 
 const CURRENCY_ALIASES = {
