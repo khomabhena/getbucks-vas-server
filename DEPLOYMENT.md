@@ -65,6 +65,10 @@ location /vas/ {
   proxy_set_header X-Real-IP $remote_addr;
   proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
   proxy_set_header X-Forwarded-Proto $scheme;
+  # ZIPIT transfers can take over a minute (30s wait + repeat + reversal).
+  # The nginx default (60s) would cut the H5 off while the payment is still running.
+  proxy_read_timeout 150s;
+  proxy_send_timeout 150s;
 }
 ```
 

@@ -65,6 +65,30 @@ export const ZIPIT_API_KEY = process.env.ZIPIT_API_KEY || '';
 /** Spendl → BFF API key required on POST /api/zipit/* when set. */
 export const SPENDL_ZIPIT_API_KEY = process.env.SPENDL_ZIPIT_API_KEY || '';
 
+const csv = (value, fallback) =>
+  String(value ?? fallback)
+    .split(',')
+    .map((item) => item.trim())
+    .filter(Boolean);
+
+/**
+ * H5 ZIPIT (/api/zimswitch/*): currencies the ZIPIT service can debit today.
+ * ZWG stays off until the ZWG suspense account is configured on the ZIPIT host.
+ */
+export const ZIPIT_ALLOWED_CURRENCIES = csv(process.env.ZIPIT_ALLOWED_CURRENCIES, 'USD').map((c) =>
+  c.toUpperCase(),
+);
+
+/** H5 ZIPIT: destination BINs the BFF will accept. Use * to allow any BIN. */
+export const ZIPIT_ALLOWED_BINS = csv(process.env.ZIPIT_ALLOWED_BINS, '564439');
+
+/** How long to wait for /zipit/transaction (the service itself waits ~30s + repeat + reversal). */
+export const ZIPIT_TRANSACTION_TIMEOUT_MS = Number(process.env.ZIPIT_TRANSACTION_TIMEOUT_MS) || 130000;
+
+/** Append-only record of H5 transfers by reference; guards against double payments. */
+export const ZIPIT_TRANSFERS_FILE =
+  process.env.ZIPIT_TRANSFERS_FILE || 'data/zipit-transfers.jsonl';
+
 /** POS defaults for upstream PostPayment (matches live Postman / till configuration). */
 export const getVasPosDefaults = () => ({
   paymentChannel: process.env.VAS_PAYMENT_CHANNEL || 'CASH',

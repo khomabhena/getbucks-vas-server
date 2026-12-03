@@ -9,6 +9,9 @@ pnpm-lock.yaml
 .env.local
 .env.*.local
 
+# ZIPIT H5 transfer records (runtime data)
+data/
+
 # Logs
 logs
 *.log

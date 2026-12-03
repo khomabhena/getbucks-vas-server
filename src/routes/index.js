@@ -49,6 +49,10 @@
  *   POST /api/zipit/lookup
  *   POST /api/zipit/transaction
  *   POST /api/zipit/credit (alias)
+ *
+ * ZIPIT H5 (Bearer H5 JWT, app=zipit; the ZIPIT service debits the customer)
+ *   POST /api/zimswitch/lookup
+ *   POST /api/zimswitch/transfer
  */
 
 import { sendError } from '../utils/http.js';
@@ -62,6 +66,7 @@ import routerAccount from './account.route.js';
 import routerPaymentConfig from './payment.config.route.js';
 import routerBankware from './bankware.route.js';
 import routerZipit from './zipit.route.js';
+import routerZimswitch from './zimswitch.route.js';
 
 export function registerRoutes(app) {
   app.use('/', routerStatus);
@@ -74,5 +79,6 @@ export function registerRoutes(app) {
   app.use('/api/payment-config', routerPaymentConfig);
   app.use('/api/getbucks', routerBankware);
   app.use('/api/zipit', routerZipit);
+  app.use('/api/zimswitch', routerZimswitch);
   app.use('/api', (req, res) => sendError(res, 404, 'Not found', 'NOT_FOUND'));
 }
