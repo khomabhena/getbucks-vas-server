@@ -38,6 +38,8 @@ export const createSampleToken = (app) => {
       app,
       sessionID: sample.sessionID,
       userId: 'sample-user',
+      // Marks a tester token so money-moving routes can refuse it.
+      sample: true,
       issuedAt: Math.floor(Date.now() / 1000),
     },
     process.env.JWT_SECRET,

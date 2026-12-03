@@ -53,7 +53,16 @@ export const validateToken = async (req, res) => {
   }
 };
 
+/**
+ * Tester-only endpoints hand out the iBank client secret and ready-made tokens,
+ * so they are off unless ENABLE_TESTER_ENDPOINTS=true (never on a public server).
+ */
+const testerEndpointsEnabled = () => process.env.ENABLE_TESTER_ENDPOINTS === 'true';
+
 export const getTokenConfig = async (req, res) => {
+  if (!testerEndpointsEnabled()) {
+    return sendError(res, 404, 'Not found', 'NOT_FOUND');
+  }
   return res.status(200).json({
     clientId: process.env.IBANK_CLIENT_ID || '',
     clientSecret: process.env.IBANK_CLIENT_SECRET || '',
@@ -72,6 +81,9 @@ export const getIframeConfig = async (req, res) => {
 };
 
 export const getSampleIframeData = async (req, res) => {
+  if (!testerEndpointsEnabled()) {
+    return sendError(res, 404, 'Not found', 'NOT_FOUND');
+  }
   if (!process.env.JWT_SECRET) {
     return sendError(res, 500, 'Server misconfigured: JWT_SECRET missing', 'SERVER_CONFIG');
   }

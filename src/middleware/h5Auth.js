@@ -25,6 +25,11 @@ export const requireH5Token = (app) => (req, res, next) => {
     return sendError(res, 403, 'Token not valid for this app', 'WRONG_APP');
   }
 
+  // Tester tokens are never accepted on money-moving routes unless explicitly allowed (QA only).
+  if (payload?.sample === true && process.env.ZIPIT_ALLOW_SAMPLE_TOKENS !== 'true') {
+    return sendError(res, 403, 'Sample tokens are not accepted', 'SAMPLE_TOKEN_NOT_ALLOWED');
+  }
+
   req.h5Token = payload;
   return next();
 };

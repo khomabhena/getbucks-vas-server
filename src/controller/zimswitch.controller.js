@@ -148,6 +148,11 @@ const upstreamRefusalMessage = (data) => {
 };
 
 export const transfer = async (req, res) => {
+  // Kill switch for money movement: set ZIPIT_TRANSFERS_ENABLED=false and restart.
+  if (process.env.ZIPIT_TRANSFERS_ENABLED === 'false') {
+    return fail(res, 503, 'TRANSFERS_DISABLED', 'ZIPIT transfers are temporarily unavailable.');
+  }
+
   const body = req.body && typeof req.body === 'object' ? req.body : {};
   const valid = validateTransfer(body);
   if (valid.fail) return fail(res, 400, valid.fail[0], valid.fail[1]);

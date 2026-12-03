@@ -196,6 +196,38 @@ await test('rejects a token issued for another app', async () => {
   assert.equal(r.status, 403);
 });
 
+await test('rejects tester (sample) tokens on money routes', async () => {
+  const sample = jwt.sign({ app: 'zipit', sample: true }, 'test-secret', { expiresIn: '5m' });
+  const before = txCount();
+  const t = await call('/transfer', transferBody(), { auth: `Bearer ${sample}` });
+  const l = await call('/lookup', { institutionCode: '564439', accountNumber: '263774081481' }, { auth: `Bearer ${sample}` });
+  assert.equal(t.status, 403);
+  assert.equal(t.data.code, 'SAMPLE_TOKEN_NOT_ALLOWED');
+  assert.equal(l.status, 403);
+  assert.equal(txCount(), before);
+});
+
+await test('tester endpoints that expose secrets / mint tokens are off by default', async () => {
+  const root = base.replace('/api/zimswitch', '');
+  const config = await fetch(`${root}/api/tester-config`);
+  const sample = await fetch(`${root}/api/sample-iframe-data?app=zipit`);
+  assert.equal(config.status, 404);
+  assert.equal(sample.status, 404);
+});
+
+await test('kill switch blocks transfers without touching the service', async () => {
+  process.env.ZIPIT_TRANSFERS_ENABLED = 'false';
+  try {
+    const before = txCount();
+    const r = await call('/transfer', transferBody());
+    assert.equal(r.status, 503);
+    assert.equal(r.data.errorCode, 'TRANSFERS_DISABLED');
+    assert.equal(txCount(), before);
+  } finally {
+    delete process.env.ZIPIT_TRANSFERS_ENABLED;
+  }
+});
+
 await test('lookup approved returns the beneficiary name', async () => {
   const r = await call('/lookup', { institutionCode: '564439', accountNumber: '263774081481', currency: 'USD' });
   assert.equal(r.status, 200);
