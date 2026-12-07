@@ -72,10 +72,10 @@ const csv = (value, fallback) =>
     .filter(Boolean);
 
 /**
- * H5 ZIPIT (/api/zimswitch/*): currencies the ZIPIT service can debit today.
- * ZWG stays off until the ZWG suspense account is configured on the ZIPIT host.
+ * H5 ZIPIT (/api/zimswitch/*): currencies the ZIPIT service can debit.
+ * Default includes USD and ZWG (Zig). Override with ZIPIT_ALLOWED_CURRENCIES if needed.
  */
-export const ZIPIT_ALLOWED_CURRENCIES = csv(process.env.ZIPIT_ALLOWED_CURRENCIES, 'USD').map((c) =>
+export const ZIPIT_ALLOWED_CURRENCIES = csv(process.env.ZIPIT_ALLOWED_CURRENCIES, 'USD,ZWG').map((c) =>
   c.toUpperCase(),
 );
 

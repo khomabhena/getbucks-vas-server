@@ -1,6 +1,13 @@
 /** Pure helpers for the H5 ZIPIT routes (/api/zimswitch/*). */
 
-const CURRENCY_TO_ISO = { USD: '840', ZWG: '924', '840': '840', '924': '924' };
+const CURRENCY_TO_ISO = {
+  USD: '840',
+  ZWG: '924',
+  ZIG: '924',
+  ZWL: '924',
+  '840': '840',
+  '924': '924',
+};
 const ISO_TO_CURRENCY = { '840': 'USD', '924': 'ZWG' };
 
 /** Returns { code: 'USD', iso: '840' } or null. */

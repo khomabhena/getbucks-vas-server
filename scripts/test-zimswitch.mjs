@@ -134,7 +134,7 @@ process.env.JWT_SECRET = 'test-secret';
 process.env.ZIPIT_API_BASE_URL = `http://127.0.0.1:${fake.address().port}`;
 process.env.ZIPIT_API_KEY = 'test-key';
 process.env.ZIPIT_ALLOWED_BINS = '564439';
-process.env.ZIPIT_ALLOWED_CURRENCIES = 'USD';
+process.env.ZIPIT_ALLOWED_CURRENCIES = 'USD,ZWG';
 process.env.ZIPIT_TRANSACTION_TIMEOUT_MS = '600';
 process.env.ZIPIT_TRANSFERS_FILE = path.join(tmpDir, 'transfers.jsonl');
 
@@ -251,8 +251,38 @@ await test('lookup rejects BINs that are not allowed', async () => {
   assert.equal(upstream.lookups.length, before);
 });
 
-await test('lookup rejects ZWG while only USD is enabled', async () => {
-  const r = await call('/lookup', { institutionCode: '564439', accountNumber: '263774081481', currency: 'ZWG' });
+await test('lookup accepts ZWG and sends ISO 924 upstream', async () => {
+  const r = await call('/lookup', {
+    institutionCode: '564439',
+    accountNumber: '263774081481',
+    currency: 'ZWG',
+  });
+  assert.equal(r.status, 200);
+  assert.equal(r.data.success, true);
+  assert.deepEqual(upstream.lookups.at(-1), {
+    account: '263774081481',
+    bin: '564439',
+    currency: '924',
+  });
+});
+
+await test('lookup accepts ZIG as a ZWG alias', async () => {
+  const r = await call('/lookup', {
+    institutionCode: '564439',
+    accountNumber: '263774081481',
+    currency: 'ZIG',
+  });
+  assert.equal(r.status, 200);
+  assert.equal(r.data.success, true);
+  assert.equal(upstream.lookups.at(-1).currency, '924');
+});
+
+await test('lookup rejects unsupported currencies', async () => {
+  const r = await call('/lookup', {
+    institutionCode: '564439',
+    accountNumber: '263774081481',
+    currency: 'EUR',
+  });
   assert.equal(r.status, 400);
   assert.equal(r.data.errorCode, 'CURRENCY_NOT_SUPPORTED');
 });
@@ -272,12 +302,13 @@ await test('transfer without sender national ID is refused', async () => {
   assert.equal(txCount(), before);
 });
 
-await test('transfer in ZWG is refused', async () => {
-  const before = txCount();
-  const r = await call('/transfer', transferBody({ currency: 'ZWG' }));
-  assert.equal(r.status, 400);
-  assert.equal(r.data.errorCode, 'CURRENCY_NOT_SUPPORTED');
-  assert.equal(txCount(), before);
+await test('transfer in ZWG sends ISO 924 upstream', async () => {
+  const body = transferBody({ currency: 'ZWG', externalReference: `ZWG-${Date.now()}` });
+  const r = await call('/transfer', body);
+  assert.equal(r.status, 200);
+  assert.equal(r.data.success, true);
+  assert.equal(upstream.transactions.at(-1).currency, '924');
+  assert.equal(upstream.transactions.at(-1).amount, 40);
 });
 
 await test('approved transfer sends fromAccount + sender and returns SUCCESSFUL', async () => {
